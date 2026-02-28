@@ -1,0 +1,44 @@
+body { background: #050505; color: #39FF14; font-family: 'Courier New', monospace; height: 100vh; margin: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+#code-rain { position: absolute; top: 0; width: 100%; height: 100%; opacity: 0.1; z-index: 0; }
+.code-column { position: absolute; color: #008f11; animation: rain-animation linear infinite; }
+@keyframes rain-animation { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+
+#terminal { position: relative; z-index: 1; width: 90%; max-width: 800px; height: 80vh; background: rgba(0,0,0,0.9); border: 2px solid #333; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 0 20px rgba(57, 255, 20, 0.2); }
+#terminal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 10px; }
+#lives-container { color: #ff4444; font-weight: bold; font-size: 1.1rem; }
+
+/* Pantalla de Reset (Alerta) */
+#screen-reset { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(180, 0, 0, 0.95); z-index: 200; display: flex; justify-content: center; align-items: center; text-align: center; }
+.alert-box { background: black; padding: 50px; border: 4px solid red; box-shadow: 0 0 60px red; color: white; }
+.blink { animation: blinker 0.5s linear infinite; color: red; font-size: 2.5rem; margin-bottom: 20px; }
+@keyframes blinker { 50% { opacity: 0; } }
+
+.progress-bar-container-reset { width: 100%; height: 25px; background: #222; border: 1px solid white; margin: 20px 0; }
+#reset-fill { width: 0%; height: 100%; background: red; transition: width 0.1s; }
+
+/* UI Elements */
+#history { flex-grow: 1; overflow-y: auto; margin-bottom: 10px; }
+.btn-terminal { background: transparent; border: 1px solid #39FF14; color: #39FF14; cursor: pointer; padding: 5px 10px; font-family: inherit; }
+.btn-terminal:hover { background: #39FF14; color: #000; }
+.input-line { display: flex; gap: 10px; align-items: center; }
+input { background: transparent; border: none; color: #39FF14; flex: 1; outline: none; font-size: 1rem; font-family: inherit; }
+
+/* Selector Resistencia */
+#resistor-selector { background: #111; border: 1px solid #333; padding: 15px; margin: 10px 0; text-align: center; }
+.color-options { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; }
+.color-options button { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; }
+#seleccion-actual { font-size: 0.9rem; margin-bottom: 15px; }
+
+/* Modals & Animations */
+.hidden, .modal-hidden { display: none !important; }
+#modal-archivo { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 100; }
+.modal-content { background: #111; border: 2px solid #39FF14; width: 400px; text-align: center; }
+.modal-header { background: #39FF14; color: #000; padding: 10px; display: flex; justify-content: space-between; }
+.progress-bar-container { width: 80%; height: 15px; background: #222; border: 1px solid #39FF14; margin: 20px auto; }
+#progress-fill { width: 0%; height: 100%; background: #39FF14; }
+
+.error-animation { animation: shake 0.3s; border-color: red !important; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+.system-msg { color: #888; }
+.error { color: #ff4444; }
+.success { color: #00ff00; }

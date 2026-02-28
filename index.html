@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Hacker - Robótica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="code-rain"></div>
+
+    <div id="screen-reset" class="hidden">
+        <div class="alert-box">
+            <h1 class="blink">⚠ CRITICAL ERROR ⚠</h1>
+            <p>SECURITY BREACH DETECTED - SYSTEM LOCKDOWN</p>
+            <div class="progress-bar-container-reset">
+                <div id="reset-fill"></div>
+            </div>
+            <p id="reset-text">RESETTING SYSTEM...</p>
+        </div>
+    </div>
+
+    <div id="terminal">
+        <div id="terminal-header">
+            <div id="lives-container">
+                STATUS: <span id="heart-icons">❤❤❤</span>
+            </div>
+            <button onclick="ejecutarComando('pista')" class="btn-terminal">💡 Get Hint</button>
+        </div>
+
+        <div id="history">
+            <p class="system-msg">--- ROBOTIC SECURITY SYSTEM v3.0 ---</p>
+            <p>Type your answer and press ENTER.</p>
+            <hr>
+        </div>
+
+        <div id="resistor-selector" class="hidden">
+            <p style="margin-bottom: 10px;">Select the 3 color bands for 1kΩ:</p>
+            <div class="color-options">
+                <button onclick="seleccionarColor('marron')" style="background: #8B4513;"></button>
+                <button onclick="seleccionarColor('negro')" style="background: #000; border: 1px solid #555;"></button>
+                <button onclick="seleccionarColor('rojo')" style="background: #FF0000;"></button>
+                <button onclick="seleccionarColor('naranja')" style="background: #FFA500;"></button>
+                <button onclick="seleccionarColor('amarillo')" style="background: #FFFF00;"></button>
+                <button onclick="seleccionarColor('verde')" style="background: #008000;"></button>
+                <button onclick="seleccionarColor('azul')" style="background: #0000FF;"></button>
+            </div>
+            <p id="seleccion-actual">Selection: ---</p>
+            <button onclick="verificarResistencia()" class="btn-terminal">Validate Resistance</button>
+        </div>
+
+        <div class="input-line">
+            <span class="prompt">admin@root:~$</span>
+            <input type="text" id="user-input" autofocus autocomplete="off" placeholder="Waiting for input...">
+        </div>
+    </div>
+
+    <div id="modal-archivo" class="modal-hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>PLANO_MAESTRO.sys</span>
+                <button id="close-btn">X</button>
+            </div>
+            <div class="modal-body">
+                <h3>ACCESS GRANTED</h3>
+                <div class="progress-bar-container"><div id="progress-fill"></div></div>
+                <div id="file-content" class="hidden">
+                    <p>Files recovered successfully.</p>
+                    <pre style="text-align: left; font-size: 0.8rem; background: #000; padding: 10px; border: 1px solid #39FF14;">
+[ ROBOTICS PROJECT ]
+> Connection: ESTABLISHED
+> Core: STABLE
+> Status: READY TO WIN
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scipt.js"></script>
+</body>
+</html>
